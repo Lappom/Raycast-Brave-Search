@@ -31,10 +31,7 @@ export function highlightMatch(text: string, searchText: string): string {
  * @param searchText - The text to find
  * @returns Array of text parts with match information
  */
-export function getHighlightedParts(
-  text: string,
-  searchText: string
-): Array<{ text: string; isMatch: boolean }> {
+export function getHighlightedParts(text: string, searchText: string): Array<{ text: string; isMatch: boolean }> {
   if (!searchText.trim() || !text) {
     return [{ text, isMatch: false }];
   }

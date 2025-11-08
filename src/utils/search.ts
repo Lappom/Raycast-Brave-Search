@@ -28,16 +28,10 @@ async function loadHistory(): Promise<HistoryItem[]> {
           await LocalStorage.setItem(HISTORY_KEY, JSON.stringify(migrated));
           // Sort by timestamp descending (most recent first)
           return migrated.sort((a, b) => b.timestamp - a.timestamp);
-        } else if (
-          typeof parsed[0] === "object" &&
-          "query" in parsed[0] &&
-          "timestamp" in parsed[0]
-        ) {
+        } else if (typeof parsed[0] === "object" && "query" in parsed[0] && "timestamp" in parsed[0]) {
           // New format: already migrated
           // Sort by timestamp descending (most recent first)
-          return parsed.sort(
-            (a: HistoryItem, b: HistoryItem) => b.timestamp - a.timestamp
-          );
+          return parsed.sort((a: HistoryItem, b: HistoryItem) => b.timestamp - a.timestamp);
         }
       }
     }
@@ -76,7 +70,7 @@ export async function performSearch(
   query: string,
   searchUrl: string,
   maxHistoryItems: number,
-  openMode: "default" | "new-tab" | "new-window" = "default"
+  openMode: "default" | "new-tab" | "new-window" = "default",
 ): Promise<void> {
   if (!query.trim()) return;
 
@@ -110,11 +104,9 @@ export async function performSearch(
     try {
       // Try with common Brave paths on Windows
       const homeDir = os.homedir();
-      const localAppData =
-        process.env.LOCALAPPDATA || `${homeDir}\\AppData\\Local`;
+      const localAppData = process.env.LOCALAPPDATA || `${homeDir}\\AppData\\Local`;
       const programFiles = process.env.PROGRAMFILES || "C:\\Program Files";
-      const programFilesX86 =
-        process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)";
+      const programFilesX86 = process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)";
 
       const bravePaths = [
         `${localAppData}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe`,

@@ -12,14 +12,9 @@ export default async function Command(props: { arguments: { query: string } }) {
   const preferences = getPreferenceValues<Preferences>();
 
   // Default Brave search URL
-  const searchUrl =
-    preferences.braveSearchUrl || "https://search.brave.com/search?q=";
-  const maxHistoryItems =
-    parseInt(preferences.maxHistoryItems || "20", 10) || 20;
-  const defaultOpenMode = (preferences.defaultOpenMode || "default") as
-    | "default"
-    | "new-tab"
-    | "new-window";
+  const searchUrl = preferences.braveSearchUrl || "https://search.brave.com/search?q=";
+  const maxHistoryItems = parseInt(preferences.maxHistoryItems || "20", 10) || 20;
+  const defaultOpenMode = (preferences.defaultOpenMode || "default") as "default" | "new-tab" | "new-window";
 
   if (!query || !query.trim()) {
     await showToast({
@@ -32,12 +27,7 @@ export default async function Command(props: { arguments: { query: string } }) {
   }
 
   try {
-    await performSearch(
-      query.trim(),
-      searchUrl,
-      maxHistoryItems,
-      defaultOpenMode
-    );
+    await performSearch(query.trim(), searchUrl, maxHistoryItems, defaultOpenMode);
     await showToast({
       style: Toast.Style.Success,
       title: "Search launched",

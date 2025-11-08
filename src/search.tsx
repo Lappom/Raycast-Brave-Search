@@ -1,11 +1,4 @@
-import {
-  List,
-  ActionPanel,
-  Action,
-  Icon,
-  getPreferenceValues,
-  LocalStorage,
-} from "@raycast/api";
+import { List, ActionPanel, Action, Icon, getPreferenceValues, LocalStorage } from "@raycast/api";
 import { useState, useEffect } from "react";
 import { performSearch } from "./utils/search";
 import { highlightMatch } from "./utils/highlight";
@@ -43,10 +36,7 @@ function isThisWeek(timestamp: number): boolean {
 function isThisMonth(timestamp: number): boolean {
   const today = new Date();
   const date = new Date(timestamp);
-  return (
-    date.getMonth() === today.getMonth() &&
-    date.getFullYear() === today.getFullYear()
-  );
+  return date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
 }
 
 function formatDate(timestamp: number): string {
@@ -78,55 +68,21 @@ function formatDate(timestamp: number): string {
 
   // This week: "X days ago, HH:MM" or day name
   if (isThisWeek(timestamp)) {
-    const dayNames = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-    ];
+    const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dayName = dayNames[date.getDay()];
     return `${dayName}, ${timeStr}`;
   }
 
   // This month: "DD Mon, HH:MM"
   if (isThisMonth(timestamp)) {
-    const monthNames = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const day = date.getDate();
     const month = monthNames[date.getMonth()];
     return `${day} ${month}, ${timeStr}`;
   }
 
   // Older: "DD Mon YYYY, HH:MM"
-  const monthNames = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const day = date.getDate();
   const month = monthNames[date.getMonth()];
   const year = date.getFullYear();
@@ -151,16 +107,10 @@ async function loadHistory(): Promise<HistoryItem[]> {
           await LocalStorage.setItem(HISTORY_KEY, JSON.stringify(migrated));
           // Sort by timestamp descending (most recent first)
           return migrated.sort((a, b) => b.timestamp - a.timestamp);
-        } else if (
-          typeof parsed[0] === "object" &&
-          "query" in parsed[0] &&
-          "timestamp" in parsed[0]
-        ) {
+        } else if (typeof parsed[0] === "object" && "query" in parsed[0] && "timestamp" in parsed[0]) {
           // New format: already migrated
           // Sort by timestamp descending (most recent first)
-          return parsed.sort(
-            (a: HistoryItem, b: HistoryItem) => b.timestamp - a.timestamp
-          );
+          return parsed.sort((a: HistoryItem, b: HistoryItem) => b.timestamp - a.timestamp);
         }
       }
     }
@@ -185,30 +135,20 @@ async function removeFromHistory(query: string): Promise<HistoryItem[]> {
 export default function Command() {
   const [searchText, setSearchText] = useState("");
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [filterPeriod, setFilterPeriod] = useState<
-    "all" | "today" | "this-week" | "this-month"
-  >("all");
+  const [filterPeriod, setFilterPeriod] = useState<"all" | "today" | "this-week" | "this-month">("all");
   const preferences = getPreferenceValues<Preferences>();
 
   // URL de recherche Brave par défaut
-  const searchUrl =
-    preferences.braveSearchUrl || "https://search.brave.com/search?q=";
-  const maxHistoryItems =
-    parseInt(preferences.maxHistoryItems || "20", 10) || 20;
-  const defaultOpenMode = (preferences.defaultOpenMode || "default") as
-    | "default"
-    | "new-tab"
-    | "new-window";
+  const searchUrl = preferences.braveSearchUrl || "https://search.brave.com/search?q=";
+  const maxHistoryItems = parseInt(preferences.maxHistoryItems || "20", 10) || 20;
+  const defaultOpenMode = (preferences.defaultOpenMode || "default") as "default" | "new-tab" | "new-window";
 
   // Load history on mount
   useEffect(() => {
     loadHistory().then(setHistory);
   }, []);
 
-  const handleSearch = async (
-    query: string,
-    openMode?: "default" | "new-tab" | "new-window"
-  ) => {
+  const handleSearch = async (query: string, openMode?: "default" | "new-tab" | "new-window") => {
     if (!query.trim()) return;
 
     // Use provided openMode or fall back to default preference
@@ -228,17 +168,11 @@ export default function Command() {
   };
 
   // Filter history by period
-  function filterHistoryByPeriod(
-    history: HistoryItem[],
-    period: string
-  ): HistoryItem[] {
+  function filterHistoryByPeriod(history: HistoryItem[], period: string): HistoryItem[] {
     if (period === "all") return history;
-    if (period === "today")
-      return history.filter((item) => isToday(item.timestamp));
-    if (period === "this-week")
-      return history.filter((item) => isThisWeek(item.timestamp));
-    if (period === "this-month")
-      return history.filter((item) => isThisMonth(item.timestamp));
+    if (period === "today") return history.filter((item) => isToday(item.timestamp));
+    if (period === "this-week") return history.filter((item) => isThisWeek(item.timestamp));
+    if (period === "this-month") return history.filter((item) => isThisMonth(item.timestamp));
     return history;
   }
 
@@ -301,11 +235,7 @@ export default function Command() {
       onSearchTextChange={setSearchText}
       actions={
         <ActionPanel>
-          <Action
-            title="Search in Brave"
-            icon={Icon.MagnifyingGlass}
-            onAction={() => handleSearch(searchText)}
-          />
+          <Action title="Search in Brave" icon={Icon.MagnifyingGlass} onAction={() => handleSearch(searchText)} />
           {!searchText && (
             <>
               <ActionPanel.Section title="Filter History">
@@ -347,11 +277,7 @@ export default function Command() {
             icon={Icon.MagnifyingGlass}
             actions={
               <ActionPanel>
-                <Action
-                  title="Search in Brave"
-                  icon={Icon.MagnifyingGlass}
-                  onAction={() => handleSearch(searchText)}
-                />
+                <Action title="Search in Brave" icon={Icon.MagnifyingGlass} onAction={() => handleSearch(searchText)} />
                 <Action
                   title="Open in New Tab"
                   icon={Icon.Plus}
@@ -367,17 +293,13 @@ export default function Command() {
               </ActionPanel>
             }
           />
-          {(historyMatches.startsWith.length > 0 ||
-            historyMatches.contains.length > 0) && (
+          {(historyMatches.startsWith.length > 0 || historyMatches.contains.length > 0) && (
             <>
               {/* Starts with matches section */}
               {historyMatches.startsWith.length > 0 && (
                 <>
                   {historyMatches.startsWith.map((item, index) => {
-                    const highlightedTitle = highlightMatch(
-                      item.query,
-                      searchText
-                    );
+                    const highlightedTitle = highlightMatch(item.query, searchText);
 
                     return (
                       <List.Item
@@ -406,25 +328,19 @@ export default function Command() {
                             <Action
                               title="Open in New Tab"
                               icon={Icon.Plus}
-                              onAction={() =>
-                                handleSearch(item.query, "new-tab")
-                              }
+                              onAction={() => handleSearch(item.query, "new-tab")}
                               shortcut={{ modifiers: ["cmd"], key: "t" }}
                             />
                             <Action
                               title="Open in New Window"
                               icon={Icon.Window}
-                              onAction={() =>
-                                handleSearch(item.query, "new-window")
-                              }
+                              onAction={() => handleSearch(item.query, "new-window")}
                               shortcut={{ modifiers: ["cmd"], key: "n" }}
                             />
                             <Action
                               title="Remove from History"
                               icon={Icon.XMarkCircle}
-                              onAction={() =>
-                                handleRemoveFromHistory(item.query)
-                              }
+                              onAction={() => handleRemoveFromHistory(item.query)}
                               shortcut={{
                                 modifiers: ["cmd"],
                                 key: "backspace",
@@ -443,10 +359,7 @@ export default function Command() {
               {historyMatches.contains.length > 0 && (
                 <>
                   {historyMatches.contains.map((item, index) => {
-                    const highlightedTitle = highlightMatch(
-                      item.query,
-                      searchText
-                    );
+                    const highlightedTitle = highlightMatch(item.query, searchText);
 
                     return (
                       <List.Item
@@ -475,25 +388,19 @@ export default function Command() {
                             <Action
                               title="Open in New Tab"
                               icon={Icon.Plus}
-                              onAction={() =>
-                                handleSearch(item.query, "new-tab")
-                              }
+                              onAction={() => handleSearch(item.query, "new-tab")}
                               shortcut={{ modifiers: ["cmd"], key: "t" }}
                             />
                             <Action
                               title="Open in New Window"
                               icon={Icon.Window}
-                              onAction={() =>
-                                handleSearch(item.query, "new-window")
-                              }
+                              onAction={() => handleSearch(item.query, "new-window")}
                               shortcut={{ modifiers: ["cmd"], key: "n" }}
                             />
                             <Action
                               title="Remove from History"
                               icon={Icon.XMarkCircle}
-                              onAction={() =>
-                                handleRemoveFromHistory(item.query)
-                              }
+                              onAction={() => handleRemoveFromHistory(item.query)}
                               shortcut={{
                                 modifiers: ["cmd"],
                                 key: "backspace",
