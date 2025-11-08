@@ -1,5 +1,9 @@
 # Brave Search Changelog
 
+## [Unreleased]
+
+- Initial publication of the Brave Search extension with search functionality and history support
+
 ## [Fix URL Searching Preference] - 2023-10-25
 
 - The preference for URL searching did the opposite of what it was supposed to, with it being enabled not searching the url
